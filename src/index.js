@@ -5,7 +5,7 @@ import './index.css';
 import App from './App';
 import LearnMore from './LearnMore';
 import LegalPage from './LegalPage';
-import { terms, privacy, refunds } from './legalContent';
+import { terms, privacy, refunds, safety } from './legalContent';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
@@ -18,6 +18,7 @@ root.render(
         <Route path="/terms" element={<LegalPage doc={terms} />} />
         <Route path="/privacy" element={<LegalPage doc={privacy} />} />
         <Route path="/refunds" element={<LegalPage doc={refunds} />} />
+        <Route path="/safety" element={<LegalPage doc={safety} />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>

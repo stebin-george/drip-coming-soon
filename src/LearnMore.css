@@ -632,3 +632,62 @@
     padding-top: 120px;
   }
 }
+
+.dl .legal-doc a {
+  color: var(--purple-soft);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.dl .legal-doc .table-wrap {
+  overflow-x: auto;
+  margin: 14px 0 18px;
+}
+
+.dl .legal-doc table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.dl .legal-doc th,
+.dl .legal-doc td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d6d3de;
+  font-weight: 300;
+}
+
+.dl .legal-doc th {
+  color: #fff;
+  font-weight: 500;
+  background: rgba(192, 132, 252, 0.08);
+}
+
+.dl .loop .consent {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: #c9c7d1;
+  font-weight: 300;
+  cursor: pointer;
+}
+
+.dl .loop .consent input {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 4px;
+  accent-color: var(--purple);
+  flex: none;
+  cursor: pointer;
+}
+
+.dl .loop .consent a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

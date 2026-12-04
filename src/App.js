@@ -132,6 +132,7 @@ function App() {
         <a href="/terms" onClick={(e) => { e.preventDefault(); navigate('/terms'); }}>Terms of Use</a>
         <a href="/privacy" onClick={(e) => { e.preventDefault(); navigate('/privacy'); }}>Privacy Policy</a>
         <a href="/refunds" onClick={(e) => { e.preventDefault(); navigate('/refunds'); }}>Refund &amp; Cancellation Policy</a>
+        <a href="/safety" onClick={(e) => { e.preventDefault(); navigate('/safety'); }}>Safety &amp; Risk Policy</a>
       </nav>
       <p className="powered-by">pwrd. by DAMN, XOXO Inc.</p>
     </div>

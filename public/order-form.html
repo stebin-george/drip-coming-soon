@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>drip.live Client Order Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--text:#111;--body:#3d3a45;--muted:#8a8693;--line:#e2dfe8;--accent:#7c3aed;--soft:#f6f3fb}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#efedf3;color:var(--text);font-family:"Outfit",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;padding:24px 16px 60px}
+  .bar{max-width:820px;margin:0 auto 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px;color:var(--body)}
+  .bar button{font:inherit;font-size:14px;font-weight:500;background:var(--text);color:#fff;border:0;border-radius:999px;padding:10px 20px;cursor:pointer}
+  .sheet{max-width:820px;margin:0 auto;background:#fff;border-radius:14px;padding:56px 60px;box-shadow:0 10px 40px rgba(20,10,40,.08)}
+  .head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-bottom:26px;border-bottom:2px solid var(--text)}
+  .head img{height:34px;width:auto;display:block}
+  .head .meta{text-align:right;font-size:14px;color:var(--body);line-height:1.8}
+  h1{font-size:30px;font-weight:500;letter-spacing:-.02em;margin-top:28px}
+  h2{font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:30px 0 12px}
+  p,td,th{font-size:15px;line-height:1.6;color:var(--body);font-weight:300}
+  strong{color:var(--text);font-weight:500}
+  .parties{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .party{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .party .lbl{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:6px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+  tbody th{width:30%;color:var(--text);font-weight:500}
+  thead th{background:var(--soft);color:var(--text);font-weight:500}
+  td.amt{width:30%;text-align:right}
+  tr.total td{font-weight:500;color:var(--text);border-bottom:2px solid var(--text)}
+  .field{display:inline-block;min-width:140px;border-bottom:1px dashed #b9b4c4;padding:0 2px;color:var(--text);outline:none}
+  .field.block{display:block;min-width:0;width:100%}
+  .field:empty::before{content:attr(data-ph);color:#b3afbd}
+  .field:focus{border-bottom-color:var(--accent);background:var(--soft)}
+  [contenteditable]:focus{outline:none;background:var(--soft)}
+  .note{font-size:14px;color:var(--muted);margin-top:8px}
+  .terms{background:var(--soft);border-radius:12px;padding:16px 18px}
+  .sig th{width:22%}
+  .sig td{height:44px}
+  .foot{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  @media (max-width:640px){.sheet{padding:32px 20px}.parties{grid-template-columns:1fr}.head{flex-direction:column}.head .meta{text-align:left}tbody th{width:38%}}
+  @media print{
+    @page{size:letter;margin:16mm}
+    body{background:#fff;padding:0}
+    .bar{display:none}
+    .sheet{box-shadow:none;padding:0;border-radius:0;max-width:none}
+    .field{border-bottom-color:#999}
+    .field:empty::before{color:transparent}
+    h2{break-after:avoid} table,.party,.terms{break-inside:avoid}
+    p,td,th{font-size:12.5px;line-height:1.45} th,td{padding:6px 8px} h1{font-size:22px;margin-top:14px} h2{font-size:12px;margin:16px 0 8px} .head{padding-bottom:14px} .head img{height:28px} .party,.terms{padding:10px 12px} .sig td{height:34px} .foot{margin-top:18px}
+  }
+</style>
+</head>
+<body>
+<div class="bar"><span>Click any field to fill it in, then print or save as PDF.</span><button type="button" onclick="window.print()">Print / Save PDF</button></div>
+<main class="sheet">
+  <div class="head">
+    <img src="data:image/png;base64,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" alt="drip..®">
+    <div class="meta">Order Form No. <span class="field" contenteditable="true" data-ph="0001"></span><br>Date: <span class="field" contenteditable="true" data-ph="Date"></span></div>
+  </div>
+  <h1>Client Order Form</h1>
+
+  <h2>1. Parties</h2>
+  <div class="parties">
+    <div class="party"><div class="lbl">Provider</div><p><strong>DAMN, XOXO Inc.</strong> ("drip.live")<br>Toronto, Ontario, Canada<br>team@drip.live</p></div>
+    <div class="party"><div class="lbl">Client</div><p><span class="field block" contenteditable="true" data-ph="Legal name"></span><span class="field block" contenteditable="true" data-ph="Address"></span>Contact: <span class="field block" contenteditable="true" data-ph="Name, title, email"></span></p></div>
+  </div>
+
+  <h2>2. Services</h2>
+  <table><tbody><tr><th>Type</th><td><span class="field block" contenteditable="true" data-ph="Pilot / Custom project / Platform licence"></span></td></tr><tr><th>Scope</th><td><span class="field block" contenteditable="true" data-ph="e.g. AR hunt with 30 placed logos across campus, per-logo engagement metrics"></span></td></tr><tr><th>Deliverables</th><td><span class="field block" contenteditable="true" data-ph="e.g. live experience, metrics report"></span></td></tr><tr><th>Location</th><td><span class="field block" contenteditable="true" data-ph="Site and areas covered"></span></td></tr><tr><th>Start and end dates</th><td><span class="field block" contenteditable="true" data-ph="Start date to end date"></span></td></tr><tr><th>Devices</th><td><span class="field block" contenteditable="true" data-ph="Phones only / number of smart glasses provided"></span></td></tr><tr><th>Out of scope</th><td><span class="field block" contenteditable="true" data-ph="e.g. smart-glasses layer, remote viewing (later phases)"></span></td></tr></tbody></table>
+
+  <h2>3. Fees and payment</h2>
+  <table>
+    <thead><tr><th>Item</th><th style="text-align:right">Amount (CAD)</th></tr></thead>
+    <tbody><tr><td contenteditable="true">Setup and content</td><td class="amt"><span class="field" contenteditable="true" data-ph="0.00"></span></td></tr><tr><td contenteditable="true">Platform licence or pilot fee</td><td class="amt"><span class="field" contenteditable="true" data-ph="0.00"></span></td></tr><tr><td contenteditable="true">Device rental, if any</td><td class="amt"><span class="field" contenteditable="true" data-ph="0.00"></span></td></tr><tr><td contenteditable="true">Hardware deposit, refundable</td><td class="amt"><span class="field" contenteditable="true" data-ph="0.00"></span></td></tr><tr class="total"><td>Total, before tax</td><td class="amt"><span class="field" contenteditable="true" data-ph="0.00"></span></td></tr></tbody>
+  </table>
+  <p class="note">Payment: <span class="field" contenteditable="true" data-ph="50"></span>% on signing, balance due within 30 days of invoice. HST is added where applicable.</p>
+
+  <h2>4. Special terms</h2>
+  <p><span class="field block" contenteditable="true" data-ph="Anything agreed for this client only, e.g. data and camera rules for the site, success metrics, liability limit, insurance, renewal or Phase 2 option. Leave blank if none."></span></p>
+
+  <h2>5. General terms</h2>
+  <div class="terms"><p>This Order Form incorporates the drip.live Terms of Use, Privacy Policy, Refund &amp; Cancellation Policy and Safety &amp; Risk Policy, as published at <span class="field" contenteditable="true" data-ph="link to the drip.live policies"></span> on the date of signing. By signing, the Client confirms it has read and accepts them. If this Order Form and those documents conflict, this Order Form governs.</p></div>
+
+  <h2>6. Signatures</h2>
+  <table class="sig">
+    <thead><tr><th></th><th>DAMN, XOXO Inc.</th><th><span class="field" contenteditable="true" data-ph="Client"></span></th></tr></thead>
+    <tbody>
+      <tr><th>Name</th><td>Zoheb Vijray</td><td><span class="field block" contenteditable="true" data-ph="Name"></span></td></tr>
+      <tr><th>Title</th><td>Founder &amp; CEO</td><td><span class="field block" contenteditable="true" data-ph="Title"></span></td></tr>
+      <tr><th>Signature</th><td></td><td></td></tr>
+      <tr><th>Date</th><td></td><td></td></tr>
+    </tbody>
+  </table>
+
+  <div class="foot"><span>drip.live pwrd. by DAMN, XOXO Inc. · Toronto, Ontario, Canada</span><span>team@drip.live</span></div>
+</main>
+</body>
+</html>

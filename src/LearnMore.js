@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { terms } from './legalContent';
 import './LearnMore.css';
 
 const Arrow = ({ strokeWidth = 2 }) => (
@@ -67,6 +68,7 @@ export function SiteFooter() {
             <a href="/terms" onClick={go('/terms')}>Terms of Use</a>
             <a href="/privacy" onClick={go('/privacy')}>Privacy Policy</a>
             <a href="/refunds" onClick={go('/refunds')}>Refund &amp; Cancellation Policy</a>
+          <a href="/safety" onClick={go('/safety')}>Safety &amp; Risk Policy</a>
           </div>
           <p className="copy">
             pwrd. by DAMN, XOXO Inc. •{' '}
@@ -90,19 +92,23 @@ export function SiteFooter() {
 // The previous Google Form was deleted, so sign-ups go to team@drip.live by email
 // until a new form or email list is connected here.
 function submitSignup({ name, email, organization }) {
-  const body = `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || '-'}`;
+  const acceptedAt = new Date().toISOString();
+  const body =
+    `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || '-'}\n\n` +
+    `Accepted Terms of Use and Privacy Policy (version ${terms.updated}) at ${acceptedAt}`;
   window.location.href = `mailto:team@drip.live?subject=${encodeURIComponent(
     'Stay in the Loop sign-up'
   )}&body=${encodeURIComponent(body)}`;
 }
 
 function LoopForm() {
-  const empty = { name: '', email: '', organization: '' };
+  const empty = { name: '', email: '', organization: '', accepted: false };
   const [formData, setFormData] = useState(empty);
   const [sent, setSent] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+    const { name, type, checked, value } = e.target;
+    setFormData({ ...formData, [name]: type === 'checkbox' ? checked : value });
   };
 
   const handleSubmit = (e) => {
@@ -128,6 +134,20 @@ function LoopForm() {
         <button type="submit">
           REGISTER <Arrow strokeWidth={2.4} />
         </button>
+        <label className="consent">
+          <input type="checkbox" name="accepted" checked={formData.accepted} onChange={handleChange} required />
+          <span>
+            I agree to the{' '}
+            <a href="/terms" target="_blank" rel="noopener noreferrer">
+              Terms of Use
+            </a>{' '}
+            and{' '}
+            <a href="/privacy" target="_blank" rel="noopener noreferrer">
+              Privacy Policy
+            </a>
+            .
+          </span>
+        </label>
       </form>
       <p className="fine">Early access • Future beta experiences • Updates</p>
       {sent && <p className="thanks">Thanks! Send the email that just opened to join the list.</p>}

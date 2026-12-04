@@ -6,10 +6,34 @@ function Block({ item }) {
   if (Array.isArray(item)) {
     return (
       <ul>
-        {item.map((li) => (
-          <li key={li}>{li}</li>
+        {item.map((li, i) => (
+          <li key={i}>{li}</li>
         ))}
       </ul>
+    );
+  }
+  if (item && item.table) {
+    return (
+      <div className="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              {item.table.head.map((h) => (
+                <th key={h}>{h}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {item.table.rows.map((row) => (
+              <tr key={row[0]}>
+                {row.map((cell, i) => (
+                  <td key={i}>{cell}</td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     );
   }
   return <p>{item}</p>;

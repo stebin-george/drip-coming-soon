@@ -1,6 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { terms } from './legalContent';
+import { BARS, WAVE_PATH } from './sonicWave';
+import logo from './drip-logo.png';
 import './LearnMore.css';
 
 const Arrow = ({ strokeWidth = 2 }) => (
@@ -14,7 +16,7 @@ function Brand() {
 
   return (
     <a className="brand" href="/" onClick={(e) => { e.preventDefault(); navigate('/'); }}>
-      drip..<sup>®</sup>
+      <img src={logo} alt="drip..®" />
     </a>
   );
 }
@@ -89,33 +91,48 @@ export function SiteFooter() {
   );
 }
 
-// The previous Google Form was deleted, so sign-ups go to team@drip.live by email
-// until a new form or email list is connected here.
+// Sign-ups go to the "drip.live - Stay in the Loop" Google Form.
+// Responses: Google Forms > Responses tab (or link a Google Sheet there).
+const SIGNUP_FORM =
+  'https://docs.google.com/forms/d/e/1FAIpQLScb2gpk1emNLc8EttfWMxBeVaoRBHolxkdD6gMQjXBL_07khQ/formResponse';
+const SIGNUP_FIELDS = {
+  name: 'entry.395202723',
+  email: 'entry.1253277964',
+  organization: 'entry.1811096637',
+  consent: 'entry.921060930',
+};
+
 function submitSignup({ name, email, organization }) {
-  const acceptedAt = new Date().toISOString();
-  const body =
-    `Name: ${name}\nEmail: ${email}\nOrganization: ${organization || '-'}\n\n` +
-    `Accepted Terms of Use and Privacy Policy (version ${terms.updated}) at ${acceptedAt}`;
-  window.location.href = `mailto:team@drip.live?subject=${encodeURIComponent(
-    'Stay in the Loop sign-up'
-  )}&body=${encodeURIComponent(body)}`;
+  const body = new URLSearchParams({
+    [SIGNUP_FIELDS.name]: name,
+    [SIGNUP_FIELDS.email]: email,
+    [SIGNUP_FIELDS.organization]: organization || '',
+    [SIGNUP_FIELDS.consent]: `Accepted Terms of Use and Privacy Policy (version ${terms.updated}) at ${new Date().toISOString()}`,
+  });
+  // Google Forms does not send CORS headers, so the response is opaque; a network error still rejects.
+  return fetch(SIGNUP_FORM, { method: 'POST', mode: 'no-cors', body });
 }
 
 function LoopForm() {
   const empty = { name: '', email: '', organization: '', accepted: false };
   const [formData, setFormData] = useState(empty);
-  const [sent, setSent] = useState(false);
+  const [status, setStatus] = useState('idle');
 
   const handleChange = (e) => {
     const { name, type, checked, value } = e.target;
     setFormData({ ...formData, [name]: type === 'checkbox' ? checked : value });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    submitSignup(formData);
-    setFormData(empty);
-    setSent(true);
+    setStatus('sending');
+    try {
+      await submitSignup(formData);
+      setFormData(empty);
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -131,8 +148,8 @@ function LoopForm() {
           value={formData.organization}
           onChange={handleChange}
         />
-        <button type="submit">
-          REGISTER <Arrow strokeWidth={2.4} />
+        <button type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? 'SENDING…' : 'REGISTER'} <Arrow strokeWidth={2.4} />
         </button>
         <label className="consent">
           <input type="checkbox" name="accepted" checked={formData.accepted} onChange={handleChange} required />
@@ -150,8 +167,88 @@ function LoopForm() {
         </label>
       </form>
       <p className="fine">Early access • Future beta experiences • Updates</p>
-      {sent && <p className="thanks">Thanks! Send the email that just opened to join the list.</p>}
+      {status === 'sent' && <p className="thanks">You're on the list.</p>}
+      {status === 'error' && (
+        <p className="thanks">
+          Something went wrong. Please try again or email <a href="mailto:team@drip.live">team@drip.live</a>.
+        </p>
+      )}
     </>
+  );
+}
+
+function SonicMixer() {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+
+  // Play the waveform animation once the section scrolls into view.
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setInView(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.35 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <section className={`sonic${inView ? ' in' : ''}`} ref={ref}>
+      <svg className="sonic-wave" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sonicBar" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="200">
+            <stop offset="0" stopColor="#a855f7" stopOpacity="0" />
+            <stop offset=".5" stopColor="#b57bff" stopOpacity=".75" />
+            <stop offset="1" stopColor="#a855f7" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id="sonicFade" x1="0" x2="1">
+            <stop offset="0" stopColor="#fff" stopOpacity="0" />
+            <stop offset=".3" stopColor="#fff" stopOpacity="1" />
+            <stop offset="1" stopColor="#fff" stopOpacity="1" />
+          </linearGradient>
+          <mask id="sonicMask">
+            <rect width="1000" height="200" fill="url(#sonicFade)" />
+          </mask>
+          <filter id="sonicGlow" x="-10%" y="-50%" width="120%" height="200%">
+            <feGaussianBlur stdDeviation="5" />
+          </filter>
+        </defs>
+        <g mask="url(#sonicMask)">
+          <g className="bars" stroke="url(#sonicBar)" strokeWidth="2">
+            {BARS.map(([x, y1, y2], i) => (
+              <line key={x} style={{ '--i': i }} x1={x} x2={x} y1={y1} y2={y2} />
+            ))}
+          </g>
+          <g className="wave-lines">
+            <path className="w-glow" pathLength="1" d={WAVE_PATH} fill="none" stroke="#a855f7" strokeWidth="7" filter="url(#sonicGlow)" opacity=".9" />
+            <path className="w-core" pathLength="1" d={WAVE_PATH} fill="none" stroke="#e9d5ff" strokeWidth="2" />
+            <path className="w-pulse" pathLength="1" d={WAVE_PATH} fill="none" stroke="#fff" strokeWidth="3.5" filter="url(#sonicGlow)" />
+          </g>
+        </g>
+      </svg>
+      <div className="container">
+        <h2>Sonic Mixer</h2>
+        <p>Our first performance environment, where music became the proving ground for immersive experiences.</p>
+        <a className="watch" href="https://instagram.com/dripdotlive" target="_blank" rel="noopener noreferrer">
+          <span className="play">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8 5.5v13l11-6.5z" />
+            </svg>
+          </span>
+          Watch the Experience
+        </a>
+      </div>
+    </section>
   );
 }
 
@@ -184,6 +281,8 @@ function LearnMore() {
           </div>
         </div>
       </section>
+
+      <SonicMixer />
 
       <section className="why">
         <div className="container">
